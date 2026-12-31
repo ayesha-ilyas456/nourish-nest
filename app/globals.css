@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #5a2c12;
+    background-color: #ffffff;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid #ba511f;
+    outline-offset: 2px;
+  }
+  ::selection { background: #e7b06e; color: #5a2c12; }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-rust px-7 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-bark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-rust px-7 py-3 text-sm font-semibold text-rust transition-colors duration-200 hover:bg-rust hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#1f7a4d] px-7 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#165c3a];
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold text-bark md:text-4xl;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-bark placeholder:text-bark/45 transition-colors focus:border-rust focus:outline-none;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  .product-card {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(90,44,18,.35)];
+  }
+  .product-card:hover .product-visual { transform: scale(1.04); }
+  .product-visual { transition: transform .6s ease; }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: #f8eee0; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #d9ab78; border-radius: 9999px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
